@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bản Đồ Sao Cá Nhân</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">🌟 Bản Đồ Sao Cá Nhân 🌟</h1>
+            <p class="subtitle">Khám phá vũ trụ và các chòm sao của bạn</p>
+        </header>
+
+        <!-- Controls Panel -->
+        <div class="controls-panel">
+            <div class="search-section">
+                <input type="text" id="searchInput" placeholder="Tìm kiếm chòm sao..." class="search-input">
+                <button id="searchBtn" class="search-btn">Tìm kiếm</button>
+            </div>
+            
+            <div class="date-section">
+                <label for="birthDate">Ngày sinh của bạn:</label>
+                <input type="date" id="birthDate" class="date-input">
+                <button id="generateMapBtn" class="generate-btn">Tạo Bản Đồ Sao</button>
+            </div>
+
+            <div class="filter-section">
+                <label for="seasonSelect">Mùa:</label>
+                <select id="seasonSelect" class="season-select">
+                    <option value="all">Tất cả</option>
+                    <option value="spring">Mùa Xuân</option>
+                    <option value="summer">Mùa Hè</option>
+                    <option value="autumn">Mùa Thu</option>
+                    <option value="winter">Mùa Đông</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Star Map Canvas -->
+            <div class="star-map-container">
+                <canvas id="starMapCanvas" width="800" height="600"></canvas>
+                <div class="map-info">
+                    <h3>Bản Đồ Sao Của Bạn</h3>
+                    <p id="mapDescription">Nhập ngày sinh để xem bản đồ sao tương ứng</p>
+                </div>
+            </div>
+
+            <!-- Constellation Details -->
+            <div class="constellation-details">
+                <h3>Chi Tiết Chòm Sao</h3>
+                <div id="constellationInfo" class="constellation-info">
+                    <p>Click vào một chòm sao để xem thông tin chi tiết</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Constellation List -->
+        <div class="constellation-list">
+            <h3>Danh Sách Các Chòm Sao</h3>
+            <div id="constellationGrid" class="constellation-grid">
+                <!-- Constellation cards will be dynamically added here -->
+            </div>
+        </div>
+
+        <!-- Zodiac Sign Info -->
+        <div class="zodiac-section">
+            <h3>Thông Tin Cung Hoàng Đạo</h3>
+            <div id="zodiacInfo" class="zodiac-info">
+                <p>Nhập ngày sinh để xem cung hoàng đạo của bạn</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2025 Bản Đồ Sao Cá Nhân. Khám phá vũ trụ cùng chúng tôi! 🚀</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
