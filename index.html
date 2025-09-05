@@ -3,48 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bản Đồ Sao Cá Nhân</title>
+    <title>Bản Đồ Sao Cá Nhân - Khám phá vũ trụ và chòm sao</title>
+    <meta name="description" content="Ứng dụng bản đồ sao cá nhân với GPS, âm thanh 3D, thành tựu và chia sẻ. Khám phá các chòm sao và thần thoại thiên văn học.">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
 </head>
-<body>
+<body role="application">
     <div class="container">
+        <!-- Skip to content link for screen readers -->
+        <a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
+        
         <!-- Header -->
-        <header class="header">
+        <header class="header" role="banner">
             <h1 class="title">🌟 Bản Đồ Sao Cá Nhân 🌟</h1>
             <p class="subtitle">Khám phá vũ trụ và các chòm sao của bạn</p>
         </header>
 
         <!-- Controls Panel -->
-        <div class="controls-panel">
+        <nav class="controls-panel" role="navigation" aria-label="Điều khiển ứng dụng">
             <div class="search-section">
-                <input type="text" id="searchInput" placeholder="Tìm kiếm chòm sao..." class="search-input">
-                <button id="searchBtn" class="search-btn">Tìm kiếm</button>
+                <label for="searchInput" class="visually-hidden">Tìm kiếm chòm sao</label>
+                <input type="text" 
+                       id="searchInput" 
+                       placeholder="Tìm kiếm chòm sao..." 
+                       class="search-input"
+                       aria-describedby="search-help"
+                       autocomplete="off">
+                <button id="searchBtn" 
+                        class="search-btn"
+                        aria-label="Tìm kiếm chòm sao">
+                    Tìm kiếm
+                </button>
+                <div id="search-help" class="visually-hidden">
+                    Nhập tên chòm sao để tìm kiếm, ví dụ: Bạch Dương, Leo, Orion
+                </div>
             </div>
             
             <div class="date-section">
                 <label for="birthDate">Ngày sinh của bạn:</label>
-                <input type="date" id="birthDate" class="date-input">
-                <button id="generateMapBtn" class="generate-btn">Tạo Bản Đồ Sao</button>
+                <input type="date" 
+                       id="birthDate" 
+                       class="date-input"
+                       aria-describedby="birth-help">
+                <button id="generateMapBtn" 
+                        class="generate-btn"
+                        aria-label="Tạo bản đồ sao theo ngày sinh">
+                    Tạo Bản Đồ Sao
+                </button>
+                <div id="birth-help" class="visually-hidden">
+                    Chọn ngày sinh của bạn để xem cung hoàng đạo và bản đồ sao tương ứng
+                </div>
             </div>
 
             <div class="filter-section">
-                <label for="seasonSelect">Mùa:</label>
-                <select id="seasonSelect" class="season-select">
+                <label for="seasonSelect">Lọc theo mùa:</label>
+                <select id="seasonSelect" 
+                        class="season-select"
+                        aria-describedby="season-help">
                     <option value="all">Tất cả</option>
                     <option value="spring">Mùa Xuân</option>
                     <option value="summer">Mùa Hè</option>
                     <option value="autumn">Mùa Thu</option>
                     <option value="winter">Mùa Đông</option>
                 </select>
+                <div id="season-help" class="visually-hidden">
+                    Lọc chòm sao theo mùa để xem những chòm sao nào dễ quan sát nhất
+                </div>
             </div>
-        </div>
+        </nav>
 
         <!-- Main Content -->
-        <div class="main-content">
+        <main class="main-content" id="main-content" role="main">
             <!-- Star Map Canvas -->
             <div class="star-map-container">
-                <canvas id="starMapCanvas" width="800" height="600"></canvas>
+                <canvas id="starMapCanvas" 
+                        width="800" 
+                        height="600"
+                        role="img"
+                        aria-label="Bản đồ sao tương tác"
+                        aria-describedby="canvas-description"
+                        tabindex="0"></canvas>
+                <div id="canvas-description" class="visually-hidden">
+                    Bản đồ sao tương tác cho phép bạn khám phá các chòm sao. Sử dụng chuột để click vào các sao, 
+                    hoặc sử dụng phím Tab để điều hướng qua các tính năng.
+                </div>
                 <div class="map-info">
                     <h3>Bản Đồ Sao Của Bạn</h3>
                     <p id="mapDescription">Nhập ngày sinh để xem bản đồ sao tương ứng</p>
@@ -52,33 +94,51 @@
             </div>
 
             <!-- Constellation Details -->
-            <div class="constellation-details">
-                <h3>Chi Tiết Chòm Sao</h3>
-                <div id="constellationInfo" class="constellation-info">
+            <aside class="constellation-details" role="complementary" aria-labelledby="constellation-heading">
+                <h3 id="constellation-heading">Chi Tiết Chòm Sao</h3>
+                <div id="constellationInfo" 
+                     class="constellation-info"
+                     role="region"
+                     aria-live="polite"
+                     aria-label="Thông tin chi tiết chòm sao">
                     <p>Click vào một chòm sao để xem thông tin chi tiết</p>
                 </div>
-            </div>
+            </aside>
+        </main>
+
+        <!-- Live Region for Announcements -->
+        <div id="announcements" 
+             class="visually-hidden" 
+             aria-live="assertive" 
+             aria-atomic="true">
         </div>
 
         <!-- Constellation List -->
-        <div class="constellation-list">
-            <h3>Danh Sách Các Chòm Sao</h3>
-            <div id="constellationGrid" class="constellation-grid">
+        <section class="constellation-list" role="region" aria-labelledby="constellation-list-heading">
+            <h3 id="constellation-list-heading">Danh Sách Các Chòm Sao</h3>
+            <div id="constellationGrid" 
+                 class="constellation-grid"
+                 role="list"
+                 aria-label="Lưới chòm sao có thể tương tác">
                 <!-- Constellation cards will be dynamically added here -->
             </div>
-        </div>
+        </section>
 
         <!-- Zodiac Sign Info -->
-        <div class="zodiac-section">
-            <h3>Thông Tin Cung Hoàng Đạo</h3>
-            <div id="zodiacInfo" class="zodiac-info">
+        <section class="zodiac-section" role="region" aria-labelledby="zodiac-heading">
+            <h3 id="zodiac-heading">Thông Tin Cung Hoàng Đạo</h3>
+            <div id="zodiacInfo" 
+                 class="zodiac-info"
+                 role="region"
+                 aria-live="polite"
+                 aria-label="Thông tin cung hoàng đạo cá nhân">
                 <p>Nhập ngày sinh để xem cung hoàng đạo của bạn</p>
             </div>
-        </div>
+        </section>
 
         <!-- Footer -->
-        <footer class="footer">
-            <p>&copy; 2025 Bản Đồ Sao Cá Nhân. Khám phá vũ trụ cùng chúng tôi! 🚀</p>
+        <footer class="footer" role="contentinfo">
+            <p>Made by CHUN - 0938021111</p>
         </footer>
     </div>
 
